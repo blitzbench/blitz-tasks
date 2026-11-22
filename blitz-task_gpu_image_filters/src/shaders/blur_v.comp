@@ -1,0 +1,8 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "common.glsl"
+
+#define FK_SRC img_c
+#define FK_DST img_a
+#define FK_HORIZONTAL 0
+#include "blur.glsl"

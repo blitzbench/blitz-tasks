@@ -24,6 +24,44 @@
     { "machine_type": "notebook", "value": 550.0 },
     { "machine_type": "mobile",   "value": 200.0 }
   ],
+  "libraries": [
+    {
+      "name": "CUDA Runtime (cudart_static)",
+      "homepage": "https://docs.nvidia.com/cuda/cuda-runtime-api/",
+      "source": "https://developer.nvidia.com/cuda-toolkit",
+      "version": "CUDA Toolkit 12.x",
+      "license": "LicenseRef-NVIDIA-CUDA-EULA",
+      "license_file": "third_party/licenses/cuda-runtime/EULA.txt",
+      "linkage": "static",
+      "role": "support",
+      "usage": "cudaMalloc allocates the image buffers and cudaMemcpy uploads every photo and downloads the filtered result on NVIDIA devices; the task's own kernels are the measured workload.",
+      "notes": "Linked statically through CUDA::cudart_static into the task's CUDA runner, so the task needs only the NVIDIA driver at runtime. Redistributed in binary form inside the task binary as permitted by Attachment A of the CUDA Toolkit EULA."
+    },
+    {
+      "name": "stb",
+      "homepage": "https://github.com/nothings/stb",
+      "source": "https://github.com/nothings/stb",
+      "version": "stb_image 2.34",
+      "license": "MIT OR Unlicense",
+      "license_file": "third_party/licenses/stb/LICENSE",
+      "linkage": "static",
+      "role": "support",
+      "usage": "Decodes the bundled JPEG photos before the measurement starts.",
+      "notes": "Single header library compiled into the task from the pinned submodule (static functions only); no source modifications."
+    },
+    {
+      "name": "Poly Haven photos",
+      "homepage": "https://polyhaven.com",
+      "source": "https://polyhaven.com/hdris",
+      "version": "HDRI backplates, plain JPEG, see license file",
+      "license": "CC0-1.0",
+      "license_file": "third_party/licenses/polyhaven/LICENSE",
+      "linkage": "bundled",
+      "role": "workload",
+      "usage": "The three photos (blitz-task_gpu_image_filters/assets/) the filter chain is applied to.",
+      "notes": "Three camera backplates of 16 to 21 megapixels, unmodified."
+    }
+  ],
   "weights": {
     "domain_gaming":               { "weight": 0.2, "explanation": "Post processing in games uses similar image filtering on the GPU." },
     "domain_office":               { "weight": 0.1, "explanation": "Light image edits appear in everyday document work." },

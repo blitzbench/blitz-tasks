@@ -45,7 +45,7 @@ third-party attributions.
 | `blitz-task_gpu_fp32` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | CUDA Runtime (cudart_static) (`LicenseRef-NVIDIA-CUDA-EULA`, `static`) |
 | `blitz-task_gpu_fp64` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | CUDA Runtime (cudart_static) (`LicenseRef-NVIDIA-CUDA-EULA`, `static`) |
 | `blitz-task_gpu_game_scene` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | - |
-| `blitz-task_gpu_image_filters` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | - |
+| `blitz-task_gpu_image_filters` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | CUDA Runtime (cudart_static) (`LicenseRef-NVIDIA-CUDA-EULA`, `static`), stb (`MIT OR Unlicense`, `static`), Poly Haven photos (`CC0-1.0`, `bundled`) |
 | `blitz-task_gpu_int8` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | CUDA Runtime (cudart_static) (`LicenseRef-NVIDIA-CUDA-EULA`, `static`) |
 | `blitz-task_gpu_matmul_fp16` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | cuBLAS (cuBLASLt) (`LicenseRef-NVIDIA-CUDA-EULA`, `runtime`), rocBLAS (`MIT`, `runtime`), CUDA Runtime (cudart_static) (`LicenseRef-NVIDIA-CUDA-EULA`, `static`) |
 | `blitz-task_gpu_path_trace` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | Embree (`Apache-2.0`, `static`), cgltf (`MIT`, `static`), nlohmann/json (`MIT`, `static`), stb (`MIT OR Unlicense`, `static`), Poly Haven scene assets (`CC0-1.0`, `bundled`) |

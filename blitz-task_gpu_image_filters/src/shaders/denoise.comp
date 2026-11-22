@@ -1,0 +1,31 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "common.glsl"
+
+// Bilateral filter, img_a -> img_b.
+void main() {
+  const int x = int(gl_GlobalInvocationID.x), y = int(gl_GlobalInvocationID.y);
+  const int w = dims.w, h = dims.h;
+  if (x >= w || y >= h) return;
+  const FkRgba c = fk_unpack(img_a[y * w + x]);
+  float sr = 0.0f, sg = 0.0f, sb = 0.0f, sw = 0.0f;
+  for (int dy = -FK_DENOISE_RADIUS; dy <= FK_DENOISE_RADIUS; ++dy) {
+    const int row = fk_clampi(y + dy, h - 1) * w;
+    for (int dx = -FK_DENOISE_RADIUS; dx <= FK_DENOISE_RADIUS; ++dx) {
+      const FkRgba q = fk_unpack(img_a[row + fk_clampi(x + dx, w - 1)]);
+      const float dr = q.r - c.r, dg = q.g - c.g, db = q.b - c.b;
+      const float wt = exp(-float(dx * dx + dy * dy) * FK_DENOISE_INV_2_SIGMA_S2 -
+                           (dr * dr + dg * dg + db * db) * FK_DENOISE_INV_2_SIGMA_R2);
+      sr += wt * q.r;
+      sg += wt * q.g;
+      sb += wt * q.b;
+      sw += wt;
+    }
+  }
+  FkRgba o;
+  o.r = sr / sw;
+  o.g = sg / sw;
+  o.b = sb / sw;
+  o.a = c.a;
+  img_b[y * w + x] = fk_pack(o);
+}

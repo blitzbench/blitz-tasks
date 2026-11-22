@@ -97,6 +97,12 @@ compiler). A few link a third-party workload library and need more:
   its compute fallback for GPUs without ray query support. Its shaders need `glslangValidator`
   like every Vulkan runner.
 
+- **`gpu_image_filters`** compiles stb_image (`external/stb`, MIT / public domain) to decode its bundled
+  photos (`assets/`, CC0 Poly Haven backplates), found through the source path compiled in or the
+  `BLITZ_IMAGE_FILTERS_ASSETS` environment variable. The per pixel math in `src/kernels/` is shared by every
+  backend: CUDA and HIP include it, OpenCL and Metal compile it at runtime from strings embedded at configure
+  time, and the Vulkan shaders include `filter_math.h`.
+
 - **`cpu_hpc_fft`** compiles the header only PocketFFT (BSD-3-Clause, `external/pocketfft`) into
   every SIMD tier, each under its own namespace. MSVC lacks the GCC vector extensions PocketFFT
   vectorizes with, so MSVC builds run its scalar code; build Windows with clang-cl for comparable
@@ -167,6 +173,20 @@ before `on_complete`. The GPU task tonemaps on the device outside the timed inte
 score is unaffected; the CPU task builds the preview on its monitoring thread while the
 workers keep rendering (about 1% of the score at 15 Hz). Runs with previews report
 `preview: on`.
+
+## Filtered photos (`gpu_image_filters`)
+
+`GpuImageFilters` hands the photos it filtered to a GUI in the same way:
+
+```cpp
+task.setPreview([](const PreviewFrame& f) {  // f.rgba: filtered, f.source: original, width x height RGBA8
+  // copy what you show and hand it to the UI thread; f.name, f.images_done, f.elapsed_s for an overlay
+}, 250);                                    // minimum interval in ms
+```
+
+The callback runs on the thread that called `run()`, between two photos, with the photo filtered
+last, and once more before `on_complete`. Both buffers are only valid during the call. Its time is
+taken out of the measurement; runs with previews report `preview: on`.
 
 ## Layout
 

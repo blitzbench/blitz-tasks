@@ -59,6 +59,7 @@ THE SOFTWARE.
   - `blitz-task_gpu_fp16` — cudaGetDeviceProperties selects the kernel for the device, cudaMalloc allocates the output buffer and cudaMemcpy reads back the result, and cudaEventRecord and cudaEventElapsedTime time the task's own kernel on NVIDIA devices; the kernel is the measured workload.
   - `blitz-task_gpu_fp32` — cudaMalloc allocates the output buffer and cudaMemcpy reads back the result, and cudaEventRecord and cudaEventElapsedTime time the task's own kernel on NVIDIA devices; the kernel is the measured workload.
   - `blitz-task_gpu_fp64` — cudaMalloc allocates the output buffer and cudaMemcpy reads back the result, and cudaEventRecord and cudaEventElapsedTime time the task's own kernel on NVIDIA devices; the kernel is the measured workload.
+  - `blitz-task_gpu_image_filters` — cudaMalloc allocates the image buffers and cudaMemcpy uploads every photo and downloads the filtered result on NVIDIA devices; the task's own kernels are the measured workload.
   - `blitz-task_gpu_int8` — cudaGetDeviceProperties selects the kernel for the device, cudaMalloc allocates the output buffer and cudaMemcpy reads back the result, and cudaEventRecord and cudaEventElapsedTime time the task's own kernel on NVIDIA devices; the kernel is the measured workload.
   - `blitz-task_gpu_matmul_fp16` — cudaMalloc and cudaMemcpy allocate the operands and read back the verification rows, and cudaEventRecord and cudaEventSynchronize time the multiply on NVIDIA devices; the multiply itself runs in cuBLASLt or the task's tiled kernel.
   - `blitz-task_gpu_pcie_bidir` — cudaMemcpyAsync performs the measured concurrent host-to-device and device-to-host transfers between pinned memory (cudaHostAlloc) and the device on two non-blocking streams on NVIDIA devices; cudaDeviceSynchronize closes the host-clock window the score is taken from, and cudaEventRecord and cudaEventElapsedTime time each direction for the timing breakdown.
@@ -2663,6 +2664,57 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 </details>
 
+### Poly Haven photos
+
+- Homepage: https://polyhaven.com
+- Source: https://polyhaven.com/hdris
+- Version(s) in use: HDRI backplates, plain JPEG, see license file
+- License: `CC0-1.0` ([text](third_party/licenses/polyhaven/LICENSE))
+- Linkage: `bundled`
+- Notes: Three camera backplates of 16 to 21 megapixels, unmodified.
+- Used by:
+  - `blitz-task_gpu_image_filters` — The three photos (blitz-task_gpu_image_filters/assets/) the filter chain is applied to.
+
+<details><summary>License text</summary>
+
+```
+Bundled 3D scene assets from Poly Haven (https://polyhaven.com)
+License:  CC0 1.0 Universal (Public Domain Dedication)
+          https://creativecommons.org/publicdomain/zero/1.0/
+          Poly Haven publishes every asset under CC0: the authors waived all
+          copyright and related rights, so the assets may be used, modified and
+          redistributed for any purpose without permission or attribution.
+          Credits below are given voluntarily.
+
+Assets in common/assets/raytrace_scene/, used by cpu_raytrace and gpu_path_trace
+(glTF downloads, unmodified):
+
+  Wooden Table 02          https://polyhaven.com/a/wooden_table_02        2k   Serhii Khromov
+  Chess Set                https://polyhaven.com/a/chess_set              1k   Riley Queen
+  Potted Plant 04          https://polyhaven.com/a/potted_plant_04        2k   James Ray Cock
+  Marble Bust 01           https://polyhaven.com/a/marble_bust_01         2k   Rico Cilliers
+  Lantern 01               https://polyhaven.com/a/Lantern_01             2k   Rajil Jose Macatangay
+  Tea Set 01               https://polyhaven.com/a/tea_set_01             2k   James Ray Cock, Rico Cilliers,
+                                                                                Jurita Burger
+  Food Apple 01            https://polyhaven.com/a/food_apple_01          2k   Oliver Harries
+  Brown Photostudio 02     https://polyhaven.com/a/brown_photostudio_02   2k   Sergej Majboroda
+  (HDRI, Radiance .hdr)
+
+Photos in blitz-task_gpu_image_filters/assets/, used by gpu_image_filters
+(HDRI backplates, plain JPEG downloads, unmodified):
+
+  meadow_2_13.jpg              https://polyhaven.com/a/meadow_2          backplate 13        Sergej Majboroda
+  wide_street_01_DSC_4329.jpg  https://polyhaven.com/a/wide_street_01    backplate DSC_4329  Sergej Majboroda
+  freight_station_DSC_0174.jpg https://polyhaven.com/a/freight_station   backplate DSC_0174  Sergej Majboroda
+
+scene.json, which arranges these assets, sets the camera and the lighting, is
+part of the task and falls under the task's own license.
+
+No warranty of any kind is expressed or implied for the assets.
+```
+
+</details>
+
 ### Poly Haven scene assets
 
 - Homepage: https://polyhaven.com
@@ -2699,6 +2751,13 @@ Assets in common/assets/raytrace_scene/, used by cpu_raytrace and gpu_path_trace
   Food Apple 01            https://polyhaven.com/a/food_apple_01          2k   Oliver Harries
   Brown Photostudio 02     https://polyhaven.com/a/brown_photostudio_02   2k   Sergej Majboroda
   (HDRI, Radiance .hdr)
+
+Photos in blitz-task_gpu_image_filters/assets/, used by gpu_image_filters
+(HDRI backplates, plain JPEG downloads, unmodified):
+
+  meadow_2_13.jpg              https://polyhaven.com/a/meadow_2          backplate 13        Sergej Majboroda
+  wide_street_01_DSC_4329.jpg  https://polyhaven.com/a/wide_street_01    backplate DSC_4329  Sergej Majboroda
+  freight_station_DSC_0174.jpg https://polyhaven.com/a/freight_station   backplate DSC_0174  Sergej Majboroda
 
 scene.json, which arranges these assets, sets the camera and the lighting, is
 part of the task and falls under the task's own license.
@@ -4895,12 +4954,13 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 - Homepage: https://github.com/nothings/stb
 - Source: https://github.com/nothings/stb
-- Version(s) in use: stb_image 2.34, stb_image_write 1.19
+- Version(s) in use: stb_image 2.34, stb_image 2.34, stb_image_write 1.19
 - License: `MIT OR Unlicense` ([text](third_party/licenses/stb/LICENSE))
 - Linkage: `static`
 - Notes: Single header libraries compiled into the task from the pinned submodule; no source modifications.
 - Used by:
   - `blitz-task_cpu_raytrace` — Decodes the scene textures (JPEG) and the HDR environment map before the measurement, and encodes the rendered frame as PNG afterwards.
+  - `blitz-task_gpu_image_filters` — Decodes the bundled JPEG photos before the measurement starts.
   - `blitz-task_gpu_path_trace` — Decodes the scene textures (JPEG) and the HDR environment map before the measurement, and encodes the rendered frame as PNG afterwards.
 
 <details><summary>License text</summary>

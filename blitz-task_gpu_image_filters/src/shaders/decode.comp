@@ -1,0 +1,16 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "common.glsl"
+
+void main() {
+  const int x = int(gl_GlobalInvocationID.x), y = int(gl_GlobalInvocationID.y);
+  if (x >= dims.w || y >= dims.h) return;
+  const int i = y * dims.w + x;
+  const uint p = in8[i];
+  FkRgba c;
+  c.r = fk_srgb_to_linear(float(p & 255u) * (1.0f / 255.0f));
+  c.g = fk_srgb_to_linear(float((p >> 8) & 255u) * (1.0f / 255.0f));
+  c.b = fk_srgb_to_linear(float((p >> 16) & 255u) * (1.0f / 255.0f));
+  c.a = float(p >> 24) * (1.0f / 255.0f);
+  img_a[i] = fk_pack(c);
+}

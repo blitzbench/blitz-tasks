@@ -20,6 +20,13 @@ Assets in common/assets/raytrace_scene/, used by cpu_raytrace and gpu_path_trace
   Brown Photostudio 02     https://polyhaven.com/a/brown_photostudio_02   2k   Sergej Majboroda
   (HDRI, Radiance .hdr)
 
+Photos in blitz-task_gpu_image_filters/assets/, used by gpu_image_filters
+(HDRI backplates, plain JPEG downloads, unmodified):
+
+  meadow_2_13.jpg              https://polyhaven.com/a/meadow_2          backplate 13        Sergej Majboroda
+  wide_street_01_DSC_4329.jpg  https://polyhaven.com/a/wide_street_01    backplate DSC_4329  Sergej Majboroda
+  freight_station_DSC_0174.jpg https://polyhaven.com/a/freight_station   backplate DSC_0174  Sergej Majboroda
+
 scene.json, which arranges these assets, sets the camera and the lighting, is
 part of the task and falls under the task's own license.
 

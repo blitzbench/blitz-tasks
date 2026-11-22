@@ -1,0 +1,16 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "common.glsl"
+
+// Unsharp mask of img_b against the blurred img_a, tone adjustment and sRGB encoding into out8.
+void main() {
+  const int x = int(gl_GlobalInvocationID.x), y = int(gl_GlobalInvocationID.y);
+  if (x >= dims.w || y >= dims.h) return;
+  const int i = y * dims.w + x;
+  const FkRgba c = fk_sharpen_tone(fk_unpack(img_b[i]), fk_unpack(img_a[i]));
+  const uint r = uint(fk_linear_to_srgb(c.r) * 255.0f + 0.5f);
+  const uint g = uint(fk_linear_to_srgb(c.g) * 255.0f + 0.5f);
+  const uint b = uint(fk_linear_to_srgb(c.b) * 255.0f + 0.5f);
+  const uint a = uint(fk_clamp01(c.a) * 255.0f + 0.5f);
+  out8[i] = r | (g << 8) | (b << 16) | (a << 24);
+}
