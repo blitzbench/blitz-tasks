@@ -2,7 +2,7 @@
   "lang": "fr_FR",
   "name": "cpu_pointcloud",
   "short_description": "Sous-échantillonnage, recherche de voisins et alignement ICP de balayages lidar.",
-  "description": "Traite une séquence fournie de balayages de type lidar comme le fait la localisation d'un robot : sous-échantillonnage par voxels, estimation des normales à partir des plus proches voisins et alignement de chaque balayage sur une carte par la méthode ICP (iterative closest point). Les balayages et les paramètres sont fixes, et le travail s'exécute sur tous les cœurs.",
+  "description": "Simule une séquence de balayages lidar le long d'une scène de rue générée et les traite comme le fait la localisation d'un robot : sous-échantillonnage par voxels, estimation des normales à partir des plus proches voisins et alignement de chaque balayage sur une carte par la méthode ICP (iterative closest point). La scène, les balayages et les paramètres sont fixes, et le travail s'exécute sur tous les cœurs.",
   "metric_explanation": "Le score est le nombre de balayages alignés par seconde.",
   "value_interpretation": "Plus c'est élevé, mieux c'est. Davantage de balayages par seconde permet à un véhicule ou à un robot de se localiser à la pleine cadence de son capteur, avec de la marge.",
   "reasoning": "Le traitement de nuages de points est dominé par les structures de données spatiales et les recherches de plus proches voisins. Il sollicite donc la latence mémoire, les caches et le calcul en virgule flottante selon un schéma qu'aucun autre test ne couvre.",

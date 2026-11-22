@@ -2,7 +2,7 @@
   "lang": "pt_PT",
   "name": "cpu_pointcloud",
   "short_description": "Subamostragem, pesquisa de vizinhos e alinhamento ICP de varrimentos lidar.",
-  "description": "Processa uma sequência incluída de varrimentos do tipo lidar tal como o faz a localização de robôs: subamostragem por voxels, estimativa de normais a partir dos vizinhos mais próximos e alinhamento de cada varrimento com um mapa através do algoritmo iterative closest point (ICP). Os varrimentos e os parâmetros são fixos, e o trabalho corre em todos os núcleos.",
+  "description": "Simula uma sequência de varrimentos lidar ao longo de uma cena de rua gerada e processa-os tal como o faz a localização de robôs: subamostragem por voxels, estimativa de normais a partir dos vizinhos mais próximos e alinhamento de cada varrimento com um mapa através do algoritmo iterative closest point (ICP). A cena, os varrimentos e os parâmetros são fixos, e o trabalho corre em todos os núcleos.",
   "metric_explanation": "A pontuação é o número de varrimentos alinhados por segundo.",
   "value_interpretation": "Mais alto é melhor. Mais varrimentos por segundo significa que um veículo ou um robô consegue localizar-se à taxa máxima do sensor, com margem de sobra.",
   "reasoning": "O processamento de nuvens de pontos é dominado por estruturas de dados espaciais e pesquisas de vizinhos mais próximos, pelo que solicita a latência de memória, as caches e o cálculo em vírgula flutuante segundo um padrão que nenhuma outra tarefa cobre.",

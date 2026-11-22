@@ -2,7 +2,7 @@
   "lang": "it_IT",
   "name": "cpu_pointcloud",
   "short_description": "Sottocampionamento, ricerca dei vicini e allineamento ICP di scansioni lidar.",
-  "description": "Elabora una sequenza inclusa di scansioni in stile lidar come avviene nella localizzazione dei robot: sottocampionamento a voxel, stima delle normali dai vicini più prossimi e allineamento iterative closest point di ogni scansione rispetto a una mappa. Scansioni e parametri sono fissi e il lavoro viene eseguito su tutti i core.",
+  "description": "Simula una sequenza di scansioni lidar lungo una scena stradale generata e le elabora come avviene nella localizzazione dei robot: sottocampionamento a voxel, stima delle normali dai vicini più prossimi e allineamento iterative closest point di ogni scansione rispetto a una mappa. Scena, scansioni e parametri sono fissi e il lavoro viene eseguito su tutti i core.",
   "metric_explanation": "Il punteggio è il numero di scansioni allineate al secondo.",
   "value_interpretation": "Più alto è meglio. Più scansioni al secondo significano che un veicolo o un robot può localizzarsi alla piena frequenza del sensore con margine di tempo.",
   "reasoning": "L'elaborazione di nuvole di punti è dominata da strutture dati spaziali e ricerche dei vicini più prossimi, quindi mette alla prova latenza di memoria, cache e calcolo in virgola mobile con uno schema che nessun altro task copre.",

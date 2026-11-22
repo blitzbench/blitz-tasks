@@ -2,7 +2,7 @@
   "lang": "es_ES",
   "name": "cpu_pointcloud",
   "short_description": "Submuestreo, búsqueda de vecinos y alineación ICP de escaneos lidar.",
-  "description": "Procesa una secuencia incluida de escaneos de tipo lidar tal como lo hace la localización de un robot: submuestreo por vóxeles, estimación de normales a partir de los vecinos más cercanos y alineación de cada escaneo con un mapa mediante el algoritmo del punto más cercano iterativo (ICP). Los escaneos y los parámetros son fijos, y el trabajo se ejecuta en todos los núcleos.",
+  "description": "Simula una secuencia de escaneos lidar a lo largo de una escena urbana generada y los procesa tal como lo hace la localización de un robot: submuestreo por vóxeles, estimación de normales a partir de los vecinos más cercanos y alineación de cada escaneo con un mapa mediante el algoritmo del punto más cercano iterativo (ICP). La escena, los escaneos y los parámetros son fijos, y el trabajo se ejecuta en todos los núcleos.",
   "metric_explanation": "La puntuación es el número de escaneos alineados por segundo.",
   "value_interpretation": "Cuanto más alto, mejor. Más escaneos por segundo significa que un vehículo o un robot puede localizarse a la frecuencia completa de su sensor con margen de sobra.",
   "reasoning": "El procesamiento de nubes de puntos está dominado por estructuras de datos espaciales y búsquedas de vecinos más cercanos, por lo que exige latencia de memoria, cachés y cálculo en coma flotante con un patrón que ninguna otra prueba cubre.",

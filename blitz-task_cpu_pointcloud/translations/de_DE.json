@@ -2,7 +2,7 @@
   "lang": "de_DE",
   "name": "cpu_pointcloud",
   "short_description": "Downsampling, Nachbarschaftssuche und ICP-Ausrichtung von Lidar-Scans.",
-  "description": "Verarbeitet eine mitgelieferte Folge lidarartiger Scans so, wie es die Roboterlokalisierung tut: Voxel-Downsampling, Normalenschätzung aus den nächsten Nachbarn und Ausrichtung jedes Scans an einer Karte per Iterative Closest Point. Scans und Parameter sind fest vorgegeben, und die Arbeit läuft auf allen Kernen.",
+  "description": "Simuliert eine Folge von Lidar-Scans entlang einer generierten Straßenszene und verarbeitet sie so, wie es die Roboterlokalisierung tut: Voxel-Downsampling, Normalenschätzung aus den nächsten Nachbarn und Ausrichtung jedes Scans an einer Karte per Iterative Closest Point. Szene, Scans und Parameter sind fest vorgegeben, und die Arbeit läuft auf allen Kernen.",
   "metric_explanation": "Der Score ist die Anzahl der pro Sekunde ausgerichteten Scans.",
   "value_interpretation": "Höher ist besser. Mehr Scans pro Sekunde bedeuten, dass sich ein Fahrzeug oder Roboter mit der vollen Sensorrate lokalisieren kann und noch Reserven hat.",
   "reasoning": "Die Punktwolkenverarbeitung wird von räumlichen Datenstrukturen und Nächste-Nachbarn-Suchen dominiert. Sie belastet daher Speicherlatenz, Caches und Gleitkommarechnung in einem Muster, das kein anderer Test abdeckt.",
