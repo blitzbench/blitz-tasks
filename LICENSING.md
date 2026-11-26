@@ -8,7 +8,7 @@ third-party attributions.
 
 | Task | License | Third-party libraries |
 |---|---|---|
-| `blitz-task_cpu_audio_dsp` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | - |
+| `blitz-task_cpu_audio_dsp` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | PocketFFT (C++) (`BSD-3-Clause`, `static`), stb (`MIT OR Unlicense`, `static`) |
 | `blitz-task_cpu_cache_latency` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | - |
 | `blitz-task_cpu_cad_solver` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | AMGCL (`MIT`, `static`), LLVM OpenMP runtime (libomp) (`Apache-2.0 WITH LLVM-exception`, `static`) |
 | `blitz-task_cpu_compile` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | - |

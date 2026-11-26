@@ -108,6 +108,13 @@ compiler). A few link a third-party workload library and need more:
   vectorizes with, so MSVC builds run its scalar code; build Windows with clang-cl for comparable
   scores.
 
+- **`cpu_audio_dsp`** compiles PocketFFT into every SIMD tier like `cpu_hpc_fft` (for its convolution reverb)
+  and stb_vorbis (`external/stb`) to decode its samples. It plays five recordings from `assets/`
+  (`drum_loop`, `percussion_loop`, `bass`, `keys`, `guitar`, each `.wav`; WAV or Ogg Vorbis content) and
+  generates the reverb impulse response at runtime.
+  The score renders the large session; the metric info adds real time verdicts (99.9th percentile block time
+  against the 2.67 ms deadline) for a small, medium and large session.
+
 - **`cpu_cad_solver`** compiles the header only AMGCL (MIT, `external/amgcl`), which parallelizes
   with OpenMP. `common/cpp/cmake/BlitzOpenMP.cmake` uses the compiler's OpenMP runtime (libgomp,
   linked dynamically, vcomp on MSVC). AppleClang ships none, so on macOS LLVM's libomp is built

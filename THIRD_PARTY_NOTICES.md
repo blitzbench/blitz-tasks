@@ -2628,8 +2628,9 @@ No warranty of any kind is expressed or implied for the public-domain text.
 - Version(s) in use: cpp branch @ 4d865cb
 - License: `BSD-3-Clause` ([text](third_party/licenses/pocketfft/LICENSE))
 - Linkage: `static`
-- Notes: Header only library compiled into each SIMD tier of the task under its own namespace from the pinned submodule; no source modifications. The same C++ library is the FFT engine of NumPy (numpy.fft since 2.0), SciPy (scipy.fft since 1.4, through its pypocketfft bindings) and PyTorch (CPU FFTs in builds without Intel MKL), so the task runs the code that most Python based scientific work already uses.
+- Notes: Header only library compiled into every SIMD tier from the pinned submodule, each copy under its own namespace; no source modifications.
 - Used by:
+  - `blitz-task_cpu_audio_dsp` — Real FFTs of the uniformly partitioned convolution reverb on the bus every track sends to; part of the measured workload.
   - `blitz-task_cpu_hpc_fft` — Computes the forward and inverse 3D real FFTs of every solver time step; together with the pointwise passes in between they are the measured workload.
 
 <details><summary>License text</summary>
@@ -4954,11 +4955,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 - Homepage: https://github.com/nothings/stb
 - Source: https://github.com/nothings/stb
-- Version(s) in use: stb_image 2.34, stb_image 2.34, stb_image_write 1.19
+- Version(s) in use: stb_image 2.34, stb_image 2.34, stb_image_write 1.19, stb_vorbis 1.22
 - License: `MIT OR Unlicense` ([text](third_party/licenses/stb/LICENSE))
 - Linkage: `static`
-- Notes: Single header libraries compiled into the task from the pinned submodule; no source modifications.
+- Notes: Single file library compiled into the task from the pinned submodule; no source modifications.
 - Used by:
+  - `blitz-task_cpu_audio_dsp` — Decodes the bundled Ogg Vorbis samples before the measurement starts.
   - `blitz-task_cpu_raytrace` — Decodes the scene textures (JPEG) and the HDR environment map before the measurement, and encodes the rendered frame as PNG afterwards.
   - `blitz-task_gpu_image_filters` — Decodes the bundled JPEG photos before the measurement starts.
   - `blitz-task_gpu_path_trace` — Decodes the scene textures (JPEG) and the HDR environment map before the measurement, and encodes the rendered frame as PNG afterwards.

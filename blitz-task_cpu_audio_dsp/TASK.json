@@ -23,6 +23,32 @@
     { "machine_type": "notebook", "value": 19000.0 },
     { "machine_type": "mobile",   "value": 9000.0 }
   ],
+  "libraries": [
+    {
+      "name": "PocketFFT (C++)",
+      "homepage": "https://github.com/mreineck/pocketfft",
+      "source": "https://github.com/mreineck/pocketfft",
+      "version": "cpp branch @ 4d865cb",
+      "license": "BSD-3-Clause",
+      "license_file": "third_party/licenses/pocketfft/LICENSE",
+      "linkage": "static",
+      "role": "workload",
+      "usage": "Real FFTs of the uniformly partitioned convolution reverb on the bus every track sends to; part of the measured workload.",
+      "notes": "Header only library compiled into every SIMD tier from the pinned submodule, each copy under its own namespace; no source modifications."
+    },
+    {
+      "name": "stb",
+      "homepage": "https://github.com/nothings/stb",
+      "source": "https://github.com/nothings/stb",
+      "version": "stb_vorbis 1.22",
+      "license": "MIT OR Unlicense",
+      "license_file": "third_party/licenses/stb/LICENSE",
+      "linkage": "static",
+      "role": "support",
+      "usage": "Decodes the bundled Ogg Vorbis samples before the measurement starts.",
+      "notes": "Single file library compiled into the task from the pinned submodule; no source modifications."
+    }
+  ],
   "weights": {
     "domain_gaming":               { "weight": 0.3, "explanation": "Game audio mixing and spatial effects run on a real time thread alongside the engine." },
     "domain_office":               { "weight": 0.1, "explanation": "Office work involves only basic playback, not heavy audio processing." },
