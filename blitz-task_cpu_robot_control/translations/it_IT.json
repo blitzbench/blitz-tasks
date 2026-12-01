@@ -2,8 +2,8 @@
   "lang": "it_IT",
   "name": "cpu_robot_control",
   "short_description": "Ciclo di controllo a frequenza fissa con dinamica del robot e controllo predittivo.",
-  "description": "Esegue il ciclo di controllo di un modello di braccio robotico incluso a frequenza fissa su un singolo core: dinamica dei corpi rigidi con Pinocchio e un controllore predittivo basato su modello risolto con OSQP a ogni ciclo. Anziché il throughput, il test registra la durata di ogni ciclo, perché un controllore che manca la scadenza fa procedere il robot a scatti o lo manda in errore.",
-  "metric_explanation": "Il punteggio è il 99,9° percentile della durata del ciclo di controllo, in nanosecondi.",
+  "description": "Esegue a 1 kHz su un singolo core il ciclo di controllo di un braccio robotico KUKA LBR iiwa 14: a ogni ciclo linearizza la dinamica del braccio con Pinocchio e risolve un controllore predittivo basato su modello con OSQP, mentre un braccio simulato con un carico che il controllore non conosce sostituisce il robot. Anziché il throughput, il test registra la durata di ogni ciclo, perché un controllore che manca la scadenza fa procedere il robot a scatti o lo manda in errore.",
+  "metric_explanation": "Il punteggio è il 99,9° percentile della durata del ciclo di controllo, in nanosecondi. I dettagli indicano anche se questo valore lascia margine sufficiente per cicli di controllo a 1, 2 e 4 kHz.",
   "value_interpretation": "Più basso è meglio. Cicli più brevi e più regolari consentono frequenze di controllo più elevate e un margine maggiore prima di mancare una scadenza.",
   "reasoning": "Il controllo in tempo reale dipende dalla velocità del singolo core, dal comportamento della cache e dalla regolarità di risposta del sistema, non dal throughput di picco. Un punteggio basato sulla latenza di coda cattura gli scatti che la velocità media nasconde.",
   "weights": {

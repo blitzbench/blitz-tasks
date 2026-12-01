@@ -2,8 +2,8 @@
   "lang": "fr_FR",
   "name": "cpu_robot_control",
   "short_description": "Boucle de commande à fréquence fixe avec dynamique du robot et commande prédictive.",
-  "description": "Exécute la boucle de commande d'un modèle de bras robotique fourni à fréquence fixe sur un seul cœur : dynamique des corps rigides avec Pinocchio et contrôleur à commande prédictive (MPC) résolu avec OSQP à chaque cycle. Plutôt que le débit, le test enregistre la durée de chaque cycle, car un contrôleur qui manque son échéance fait saccader le robot ou le met en défaut.",
-  "metric_explanation": "Le score est le 99,9e centile de la durée du cycle de commande, en nanosecondes.",
+  "description": "Exécute la boucle de commande d'un bras robotique KUKA LBR iiwa 14 à 1 kHz sur un seul cœur : à chaque cycle, la dynamique du bras est linéarisée avec Pinocchio et un contrôleur à commande prédictive (MPC) est résolu avec OSQP, tandis qu'un bras simulé portant une charge inconnue du contrôleur remplace le robot. Plutôt que le débit, le test enregistre la durée de chaque cycle, car un contrôleur qui manque son échéance fait saccader le robot ou le met en défaut.",
+  "metric_explanation": "Le score est le 99,9e centile de la durée du cycle de commande, en nanosecondes. Les détails indiquent aussi si cette valeur laisse assez de marge pour des boucles de commande à 1, 2 et 4 kHz.",
   "value_interpretation": "Plus c'est bas, mieux c'est. Des cycles plus courts et plus réguliers permettent des fréquences de commande plus élevées et laissent davantage de marge avant qu'une échéance ne soit manquée.",
   "reasoning": "La commande en temps réel dépend de la vitesse d'un seul cœur, du comportement des caches et de la régularité de réponse du système, et non du débit maximal. Un score de latence extrême capture les saccades que la vitesse moyenne masque.",
   "weights": {

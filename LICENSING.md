@@ -24,7 +24,7 @@ third-party attributions.
 | `blitz-task_cpu_llm_infer` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | llama.cpp (`MIT`, `static`), Qwen2.5-0.5B-Instruct (GGUF, Q4_K_M) (`Apache-2.0`, `bundled`) |
 | `blitz-task_cpu_pointcloud` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | - |
 | `blitz-task_cpu_raytrace` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | Embree (`Apache-2.0`, `static`), cgltf (`MIT`, `static`), nlohmann/json (`MIT`, `static`), stb (`MIT OR Unlicense`, `static`), Poly Haven scene assets (`CC0-1.0`, `bundled`) |
-| `blitz-task_cpu_robot_control` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | - |
+| `blitz-task_cpu_robot_control` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | Pinocchio (`BSD-2-Clause`, `static`), Eigen (`MPL-2.0`, `static`), Boost (`BSL-1.0`, `static`), OSQP (`Apache-2.0`, `static`), QDLDL (`Apache-2.0`, `static`), AMD (SuiteSparse) (`BSD-3-Clause`, `static`), KUKA LBR iiwa 14 model (Drake) (`BSD-3-Clause`, `bundled`) |
 | `blitz-task_cpu_slam_ba` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | - |
 | `blitz-task_cpu_vision_infer` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | - |
 | `blitz-task_cpu_vision_pipeline` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | - |

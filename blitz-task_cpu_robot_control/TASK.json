@@ -8,11 +8,97 @@
     "spdx": "LicenseRef-BlitzBench-Source-Available",
     "file": "LICENSES/LicenseRef-BlitzBench-Source-Available.txt"
   },
+  "libraries": [
+    {
+      "name": "Pinocchio",
+      "homepage": "https://stack-of-tasks.github.io/pinocchio/",
+      "source": "https://github.com/stack-of-tasks/pinocchio",
+      "version": "4.1.0",
+      "license": "BSD-2-Clause",
+      "license_file": "third_party/licenses/pinocchio/LICENSE",
+      "linkage": "static",
+      "role": "workload",
+      "usage": "Rigid body dynamics of the arm: forward dynamics derivatives and the tool Jacobian that linearize the controller's model in every cycle, and the forward dynamics of the simulated arm.",
+      "notes": "Used header only from the pinned submodule, with the configuration headers generated from its jrl-cmakemodules templates at configure time; no source modifications. Pinocchio is a common dynamics library in robot control and planning stacks."
+    },
+    {
+      "name": "Eigen",
+      "homepage": "https://eigen.tuxfamily.org",
+      "source": "https://gitlab.com/libeigen/eigen",
+      "version": "3.4.1",
+      "license": "MPL-2.0",
+      "license_file": "third_party/licenses/eigen/COPYING.MPL2",
+      "linkage": "static",
+      "role": "workload",
+      "usage": "Dense linear algebra underneath Pinocchio and the assembly of the MPC problem.",
+      "notes": "Header only library compiled into the task from the pinned submodule with EIGEN_MPL2_ONLY; no source modifications."
+    },
+    {
+      "name": "Boost",
+      "homepage": "https://www.boost.org",
+      "source": "https://github.com/boostorg/boost",
+      "version": "1.90.0",
+      "license": "BSL-1.0",
+      "license_file": "third_party/licenses/boost/LICENSE_1_0.txt",
+      "linkage": "static",
+      "role": "support",
+      "usage": "Header only libraries Pinocchio is built on (variant, fusion, mpl and their dependencies).",
+      "notes": "Only the header libraries Pinocchio needs are checked out from the pinned superproject submodule; nothing is compiled or linked. No source modifications."
+    },
+    {
+      "name": "OSQP",
+      "homepage": "https://osqp.org",
+      "source": "https://github.com/osqp/osqp",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "license_file": "third_party/licenses/osqp/LICENSE",
+      "linkage": "static",
+      "role": "workload",
+      "usage": "Solves the sparse MPC quadratic program of every control cycle (matrix update, KKT refactorization and ADMM iterations).",
+      "notes": "Built as a static library from the pinned submodule with the builtin algebra, double precision and printing, profiling and the interrupt handler disabled; no source modifications. OSQP is widely used for embedded and real time MPC."
+    },
+    {
+      "name": "QDLDL",
+      "homepage": "https://github.com/osqp/qdldl",
+      "source": "https://github.com/osqp/qdldl",
+      "version": "0.1.8",
+      "license": "Apache-2.0",
+      "license_file": "third_party/licenses/qdldl/LICENSE",
+      "linkage": "static",
+      "role": "workload",
+      "usage": "Sparse LDL factorization and solves of OSQP's KKT system in every control cycle.",
+      "notes": "Compiled into OSQP from the pinned submodule, which stands in for the copy OSQP's build would download; no source modifications."
+    },
+    {
+      "name": "AMD (SuiteSparse)",
+      "homepage": "https://people.engr.tamu.edu/davis/suitesparse.html",
+      "source": "https://github.com/osqp/osqp/tree/master/algebra/_common/lin_sys/qdldl/amd",
+      "version": "as bundled with OSQP 1.0.0",
+      "license": "BSD-3-Clause",
+      "license_file": "third_party/licenses/osqp/LICENSE.AMD",
+      "linkage": "static",
+      "role": "support",
+      "usage": "Fill reducing ordering of the KKT matrix, computed once when the solver is set up.",
+      "notes": "Part of the OSQP source tree; no source modifications."
+    },
+    {
+      "name": "KUKA LBR iiwa 14 model (Drake)",
+      "homepage": "https://drake.mit.edu",
+      "source": "https://github.com/RobotLocomotion/models/tree/master/iiwa_description",
+      "version": "iiwa14_no_collision.urdf @ a7ba22f",
+      "license": "BSD-3-Clause",
+      "license_file": "third_party/licenses/kuka-iiwa-model/LICENSE",
+      "linkage": "bundled",
+      "role": "workload",
+      "usage": "Joint origins, link masses and inertias and joint limits of the controlled arm, written into the task as a table.",
+      "notes": "Only the numeric parameters are used; no URDF or mesh file is bundled. Derived from iiwa_stack (BSD-3-Clause), both licenses are in the license file."
+    }
+  ],
   "title": "Real time robot control",
   "short_description": "Fixed rate control loop with robot dynamics and model predictive control.",
   "structured_text": {
-    "description": "Runs the control loop of a bundled robot arm model at a fixed rate on one core: rigid body dynamics with Pinocchio and a model predictive controller solved with OSQP in every cycle. Instead of throughput the test records how long each cycle takes, because a controller that misses its deadline makes the robot stutter or fault.",
-    "metric_explanation": "The score is the 99.9th percentile of the control cycle time, in nanoseconds.",
+    "description": "Runs the control loop of a KUKA LBR iiwa 14 robot arm at 1 kHz on one core: every cycle linearizes the arm dynamics with Pinocchio and solves a model predictive controller with OSQP, while a simulated arm carrying a payload the controller does not know about stands in for the robot. Instead of throughput the test records how long each cycle takes, because a controller that misses its deadline makes the robot stutter or fault.",
+    "metric_explanation": "The score is the 99.9th percentile of the control cycle time, in nanoseconds. The details also tell whether that tail leaves enough headroom for 1, 2 and 4 kHz control loops.",
     "value_interpretation": "Lower is better. Shorter and steadier cycle times allow higher control rates and more headroom before a deadline is missed.",
     "reasoning": "Real time control depends on single core speed, cache behaviour and how steady the system responds, not on peak throughput. A tail latency score captures the stutter that average speed hides."
   },

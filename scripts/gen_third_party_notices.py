@@ -296,6 +296,15 @@ def validate_library(task: dict, lib: dict, report: Report) -> None:
             )
 
 
+def render_notice(license_expr: str, license_file: str) -> str:
+    """Apache-2.0 section 4(d): a NOTICE file shipped with the library is reproduced along with its license."""
+    notice = (REPO / license_file).parent / "NOTICE"
+    if "Apache-2.0" not in spdx_ids(license_expr) or not notice.is_file():
+        return ""
+    text = notice.read_text(encoding="utf-8").rstrip("\n")
+    return f"\n<details><summary>NOTICE</summary>\n\n```\n{text}\n```\n\n</details>\n"
+
+
 def validate_gpu_requires(task: dict, report: Report) -> None:
     rel = task["_path"]
     if task.get("component") != "gpu":
@@ -453,6 +462,7 @@ def gen_notices(tasks: list[dict], infra: list[dict]) -> str:
         out.append("\n\n<details><summary>License text</summary>\n\n```")
         out.append("\n" + (REPO / lib["license_file"]).read_text(encoding="utf-8").rstrip("\n"))
         out.append("\n```\n\n</details>\n")
+        out.append(render_notice(lib["license"], lib["license_file"]))
 
     out.append("\n## Build infrastructure\n")
     for dep in sorted(infra, key=lambda d: d["name"].lower()):
@@ -465,6 +475,7 @@ def gen_notices(tasks: list[dict], infra: list[dict]) -> str:
         out.append("\n\n<details><summary>License text</summary>\n\n```")
         out.append("\n" + (REPO / dep["license_file"]).read_text(encoding="utf-8").rstrip("\n"))
         out.append("\n```\n\n</details>\n")
+        out.append(render_notice(dep["license"], dep["license_file"]))
 
     return "".join(out)
 

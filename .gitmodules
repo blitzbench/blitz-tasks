@@ -39,3 +39,23 @@
 	path = external/llvm-project
 	url = https://github.com/llvm/llvm-project.git
 	shallow = true
+[submodule "external/pinocchio"]
+	path = external/pinocchio
+	url = https://github.com/stack-of-tasks/pinocchio.git
+	shallow = true
+[submodule "external/eigen"]
+	path = external/eigen
+	url = https://gitlab.com/libeigen/eigen.git
+	shallow = true
+[submodule "external/osqp"]
+	path = external/osqp
+	url = https://github.com/osqp/osqp.git
+	shallow = true
+[submodule "external/qdldl"]
+	path = external/qdldl
+	url = https://github.com/osqp/qdldl.git
+	shallow = true
+[submodule "external/boost"]
+	path = external/boost
+	url = https://github.com/boostorg/boost.git
+	shallow = true

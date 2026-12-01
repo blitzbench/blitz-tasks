@@ -2,8 +2,8 @@
   "lang": "es_ES",
   "name": "cpu_robot_control",
   "short_description": "Bucle de control a frecuencia fija con dinámica de robot y control predictivo por modelo.",
-  "description": "Ejecuta en un solo núcleo y a frecuencia fija el bucle de control de un modelo de brazo robótico incluido: dinámica de sólidos rígidos con Pinocchio y un controlador predictivo por modelo resuelto con OSQP en cada ciclo. En lugar del rendimiento, la prueba registra cuánto tarda cada ciclo, porque un controlador que incumple su plazo hace que el robot se mueva a tirones o entre en fallo.",
-  "metric_explanation": "La puntuación es el percentil 99,9 del tiempo de ciclo de control, en nanosegundos.",
+  "description": "Ejecuta en un solo núcleo y a 1 kHz el bucle de control de un brazo robótico KUKA LBR iiwa 14: en cada ciclo linealiza la dinámica del brazo con Pinocchio y resuelve un controlador predictivo por modelo con OSQP, mientras un brazo simulado que lleva una carga desconocida para el controlador sustituye al robot. En lugar del rendimiento, la prueba registra cuánto tarda cada ciclo, porque un controlador que incumple su plazo hace que el robot se mueva a tirones o entre en fallo.",
+  "metric_explanation": "La puntuación es el percentil 99,9 del tiempo de ciclo de control, en nanosegundos. Los detalles indican además si ese valor deja margen suficiente para bucles de control de 1, 2 y 4 kHz.",
   "value_interpretation": "Cuanto más bajo, mejor. Unos tiempos de ciclo más cortos y estables permiten frecuencias de control más altas y más margen antes de incumplir un plazo.",
   "reasoning": "El control en tiempo real depende de la velocidad de un solo núcleo, del comportamiento de la caché y de la regularidad con la que responde el sistema, no del rendimiento máximo. Una puntuación basada en la latencia de cola recoge los tirones que la velocidad media oculta.",
   "weights": {

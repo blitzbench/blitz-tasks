@@ -2,8 +2,8 @@
   "lang": "pt_PT",
   "name": "cpu_robot_control",
   "short_description": "Ciclo de controlo a taxa fixa com dinâmica de robô e controlo preditivo baseado em modelo.",
-  "description": "Executa o ciclo de controlo de um modelo incluído de braço robótico a uma taxa fixa num único núcleo: dinâmica de corpos rígidos com o Pinocchio e um controlador preditivo baseado em modelo resolvido com o OSQP em cada ciclo. Em vez do débito, o teste regista quanto tempo demora cada ciclo, porque um controlador que falha o prazo faz o robô funcionar aos solavancos ou entrar em falha.",
-  "metric_explanation": "A pontuação é o percentil 99,9 do tempo de ciclo de controlo, em nanossegundos.",
+  "description": "Executa num único núcleo, a 1 kHz, o ciclo de controlo de um braço robótico KUKA LBR iiwa 14: em cada ciclo lineariza a dinâmica do braço com o Pinocchio e resolve um controlador preditivo baseado em modelo com o OSQP, enquanto um braço simulado com uma carga que o controlador desconhece substitui o robô. Em vez do débito, o teste regista quanto tempo demora cada ciclo, porque um controlador que falha o prazo faz o robô funcionar aos solavancos ou entrar em falha.",
+  "metric_explanation": "A pontuação é o percentil 99,9 do tempo de ciclo de controlo, em nanossegundos. Os detalhes indicam também se esse valor deixa margem suficiente para ciclos de controlo de 1, 2 e 4 kHz.",
   "value_interpretation": "Mais baixo é melhor. Tempos de ciclo mais curtos e mais estáveis permitem taxas de controlo mais elevadas e mais margem antes de um prazo ser falhado.",
   "reasoning": "O controlo em tempo real depende da velocidade de um único núcleo, do comportamento das caches e da estabilidade da resposta do sistema, e não do débito de pico. Uma pontuação de latência de cauda capta as irregularidades que a velocidade média esconde.",
   "weights": {

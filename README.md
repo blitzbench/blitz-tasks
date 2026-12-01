@@ -123,6 +123,14 @@ compiler). A few link a third-party workload library and need more:
   `assets/bracket.mesh` is generated offline by `tools/gen_model.py` with gmsh, which is not
   needed to build or run the task.
 
+- **`cpu_robot_control`** uses Pinocchio (BSD-2-Clause, `external/pinocchio`) header only, on top of
+  Eigen (MPL-2.0, `external/eigen`) and Boost's header libraries (BSL-1.0, `external/boost`), and
+  links OSQP (Apache-2.0, `external/osqp`) with QDLDL (`external/qdldl`, replaces OSQP's download).
+  `common/cpp/cmake/BuildPinocchio.cmake` and `BuildOSQP.cmake` wire them up. Boost is the
+  superproject; only the libraries Pinocchio needs have to be checked out, and CMake prints the exact
+  `git submodule` commands when something is missing. The Pinocchio TU alone takes about 4.5 GB of
+  RAM to compile. The KUKA iiwa 14 parameters come from Drake's model and live in the source.
+
 ## Disk tasks
 
 Disk tasks measure the storage device behind a directory, so the caller selects one before
@@ -317,7 +325,8 @@ python3 scripts/gen_third_party_notices.py
 
 to re-validate (existence of license texts, cross-task consistency,
 task-vs-library license compatibility, `gpu_requires` tokens, `component_sensitivity` shares) and regenerate
-`THIRD_PARTY_NOTICES.md` and `LICENSING.md`. CI can use `--check`.
+`THIRD_PARTY_NOTICES.md` and `LICENSING.md`. CI can use `--check`. For Apache-2.0 libraries, a `NOTICE` file
+next to the license file is reproduced in `THIRD_PARTY_NOTICES.md` as well.
 
 ## License
 

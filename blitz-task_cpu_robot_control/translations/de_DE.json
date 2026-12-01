@@ -2,8 +2,8 @@
   "lang": "de_DE",
   "name": "cpu_robot_control",
   "short_description": "Regelschleife mit fester Taktrate, Roboterdynamik und modellprädiktiver Regelung.",
-  "description": "Führt die Regelschleife eines mitgelieferten Roboterarmmodells mit fester Taktrate auf einem Kern aus: Starrkörperdynamik mit Pinocchio und ein modellprädiktiver Regler, der in jedem Zyklus mit OSQP gelöst wird. Statt des Durchsatzes erfasst der Test die Dauer jedes Zyklus, denn ein Regler, der seine Deadline verpasst, lässt den Roboter ruckeln oder in einen Fehlerzustand gehen.",
-  "metric_explanation": "Der Score ist das 99,9. Perzentil der Regelzykluszeit in Nanosekunden.",
+  "description": "Führt die Regelschleife eines KUKA LBR iiwa 14 Roboterarms mit 1 kHz auf einem Kern aus: In jedem Zyklus wird die Armdynamik mit Pinocchio linearisiert und ein modellprädiktiver Regler mit OSQP gelöst, während ein simulierter Arm mit einer Nutzlast, die der Regler nicht kennt, den Roboter ersetzt. Statt des Durchsatzes erfasst der Test die Dauer jedes Zyklus, denn ein Regler, der seine Deadline verpasst, lässt den Roboter ruckeln oder in einen Fehlerzustand gehen.",
+  "metric_explanation": "Der Score ist das 99,9. Perzentil der Regelzykluszeit in Nanosekunden. Die Details geben zusätzlich an, ob dieser Wert genug Spielraum für Regelschleifen mit 1, 2 und 4 kHz lässt.",
   "value_interpretation": "Niedriger ist besser. Kürzere und gleichmäßigere Zykluszeiten erlauben höhere Regelraten und mehr Spielraum, bevor eine Deadline verpasst wird.",
   "reasoning": "Echtzeitregelung hängt von der Single-Core-Geschwindigkeit, dem Cache-Verhalten und der Gleichmäßigkeit der Systemreaktion ab, nicht vom Spitzendurchsatz. Ein Score auf Basis der Tail-Latenz erfasst das Ruckeln, das eine Durchschnittsgeschwindigkeit verbirgt.",
   "weights": {
