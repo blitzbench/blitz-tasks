@@ -8,10 +8,48 @@
     "spdx": "LicenseRef-BlitzBench-Source-Available",
     "file": "LICENSES/LicenseRef-BlitzBench-Source-Available.txt"
   },
+  "libraries": [
+    {
+      "name": "Ceres Solver",
+      "homepage": "http://ceres-solver.org",
+      "source": "https://github.com/ceres-solver/ceres-solver",
+      "version": "2.2.0",
+      "license": "BSD-3-Clause",
+      "license_file": "third_party/licenses/ceres-solver/LICENSE",
+      "linkage": "static",
+      "role": "workload",
+      "usage": "Builds and solves the bundle adjustment problem: automatic differentiation of the reprojection residuals, Huber loss and Levenberg-Marquardt with the sparse Schur complement solver, including its multithreaded Jacobian evaluation and Schur elimination.",
+      "notes": "Library sources compiled into a static library from the pinned submodule, with Eigen as the only sparse backend, all fixed size Schur specializations and the bundled miniglog (BSD-3-Clause, part of the Ceres sources) instead of glog; no source modifications. Ceres is widely used for SLAM, structure from motion and camera calibration."
+    },
+    {
+      "name": "Abseil (FixedArray and memory helpers)",
+      "homepage": "https://abseil.io",
+      "source": "https://github.com/ceres-solver/ceres-solver/tree/2.2.0/include/ceres/internal",
+      "version": "as bundled with Ceres Solver 2.2.0",
+      "license": "Apache-2.0",
+      "license_file": "third_party/licenses/ceres-solver/LICENSE.Abseil",
+      "linkage": "static",
+      "role": "support",
+      "usage": "Small stack allocated arrays used by Ceres for temporary buffers during residual and Jacobian evaluation.",
+      "notes": "Two headers (fixed_array.h, memory.h) copied from Abseil into the Ceres source tree; no source modifications."
+    },
+    {
+      "name": "Eigen",
+      "homepage": "https://eigen.tuxfamily.org",
+      "source": "https://gitlab.com/libeigen/eigen",
+      "version": "3.4.1",
+      "license": "MPL-2.0",
+      "license_file": "third_party/licenses/eigen/COPYING.MPL2",
+      "linkage": "static",
+      "role": "workload",
+      "usage": "Small dense matrix algebra inside Ceres and the sparse Cholesky factorization (with AMD ordering) of the reduced camera system.",
+      "notes": "Header only library compiled into the task from the pinned submodule with EIGEN_MPL2_ONLY; no source modifications."
+    }
+  ],
   "title": "SLAM bundle adjustment",
   "short_description": "Sparse bundle adjustment of a visual SLAM map across all cores.",
   "structured_text": {
-    "description": "Optimises the camera poses and 3D landmarks of a bundled visual SLAM map with sparse bundle adjustment, the back end step that keeps robot and AR maps consistent. The problem is solved with the Ceres Solver, a widely used nonlinear least squares library, using its sparse Schur complement method on all cores. The map, robust loss and stopping criteria are fixed.",
+    "description": "Optimises the keyframe poses and 3D landmarks of a stereo visual SLAM map recorded over two laps of an indoor corridor loop, the global bundle adjustment that keeps robot and AR maps consistent after a loop closure. The map is generated from a fixed seed with realistic measurement noise, wrong matches and tracking drift. It is solved with the Ceres Solver, a widely used nonlinear least squares library, using its sparse Schur complement method on all cores. The map, robust loss and number of solver iterations are fixed.",
     "metric_explanation": "The score is the number of complete bundle adjustment solves per minute.",
     "value_interpretation": "Higher is better. Faster solves let a robot correct drift and close loops more often, and let mapping and photogrammetry jobs finish sooner.",
     "reasoning": "Bundle adjustment combines many small dense Jacobian evaluations with large sparse linear algebra, a pattern that stresses floating point throughput, caches and memory bandwidth together, much like real SLAM and structure from motion software."

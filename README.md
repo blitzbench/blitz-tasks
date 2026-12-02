@@ -131,6 +131,12 @@ compiler). A few link a third-party workload library and need more:
   `git submodule` commands when something is missing. The Pinocchio TU alone takes about 4.5 GB of
   RAM to compile. The KUKA iiwa 14 parameters come from Drake's model and live in the source.
 
+- **`cpu_slam_ba`** links the Ceres Solver (BSD-3-Clause with two Apache-2.0 Abseil headers, `external/ceres-solver`, 2.2.0) on top of Eigen
+  (`external/eigen`). `common/cpp/cmake/BuildCeres.cmake` compiles the Ceres sources directly instead of using
+  Ceres' own CMake project, which would download a Gerrit hook at configure time and probe the system for
+  optional dependencies. The configuration is the same everywhere: Eigen sparse only, miniglog, all Schur
+  specializations. The SLAM map is generated at runtime from a fixed seed, so the task has no assets.
+
 ## Disk tasks
 
 Disk tasks measure the storage device behind a directory, so the caller selects one before

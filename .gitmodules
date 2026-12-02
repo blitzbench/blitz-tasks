@@ -59,3 +59,7 @@
 	path = external/boost
 	url = https://github.com/boostorg/boost.git
 	shallow = true
+[submodule "external/ceres-solver"]
+	path = external/ceres-solver
+	url = https://github.com/ceres-solver/ceres-solver.git
+	shallow = true
