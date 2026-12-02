@@ -27,7 +27,6 @@ third-party attributions.
 | `blitz-task_cpu_robot_control` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | Pinocchio (`BSD-2-Clause`, `static`), Eigen (`MPL-2.0`, `static`), Boost (`BSL-1.0`, `static`), OSQP (`Apache-2.0`, `static`), QDLDL (`Apache-2.0`, `static`), AMD (SuiteSparse) (`BSD-3-Clause`, `static`), KUKA LBR iiwa 14 model (Drake) (`BSD-3-Clause`, `bundled`) |
 | `blitz-task_cpu_slam_ba` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | Ceres Solver (`BSD-3-Clause`, `static`), Abseil (FixedArray and memory helpers) (`Apache-2.0`, `static`), Eigen (`MPL-2.0`, `static`) |
 | `blitz-task_cpu_vision_infer` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | - |
-| `blitz-task_cpu_vision_pipeline` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | - |
 | `blitz-task_cpu_zstd` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | zstd (`BSD-3-Clause`, `static`), Moby-Dick (Project Gutenberg #2701) (`CC0-1.0`, `bundled`) |
 | `blitz-task_demo_c` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | - |
 | `blitz-task_demo_cpp` | [`LicenseRef-BlitzBench-Source-Available`](LICENSES/LicenseRef-BlitzBench-Source-Available.txt) | - |
